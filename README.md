@@ -88,7 +88,7 @@ Separate verified facts from assumptions and do not invent sources.
 ```
 
 ### 3. Simulate natural user interaction
-The Python command-line program in `productivity_assistant.py` provides a menu to add, list, and complete tasks; add and view events; view wellness suggestions; change preferences; ask a sample general query; and view a daily summary.
+The Python command-line program in `productivity_assistant.py` provides a menu to add, list, and complete tasks; add and view events; view wellness suggestions; change preferences; ask a sample general query; and view a daily summary. Task and event details are entered through guided prompts rather than unrestricted natural-language parsing.
 
 Run it:
 ```bash
@@ -161,7 +161,7 @@ DAILY SUMMARY: 1 pending task(s), 0 completed task(s), 1 scheduled event(s).
 *The dates and entries above are sample demonstration data, not actual user appointments. A copy of the representative terminal transcript is available in [`sample_output.txt`](sample_output.txt).*
 
 ## Result
-A prompt-based personal productivity assistant prototype was designed and implemented. The exercise demonstrates task organisation, schedule-conflict checking, wellness suggestions, general-query interaction, and preference adaptation through local JSON memory. It also shows how task-specific prompts can guide an LLM to produce structured and useful responses. Real reminders and live LLM answers would require integration with notification and LLM services.
+A prompt-based personal productivity assistant prototype was designed and implemented. The exercise demonstrates guided task entry and organisation, schedule-conflict checking, wellness suggestions, a demonstration general-query interface, and preference adaptation through local JSON memory. It also shows how task-specific prompts can guide an LLM to produce structured and useful responses. Real reminders and live LLM answers would require integration with notification and LLM services.
 
 ## Limitations and future enhancements
 - Integrate an LLM API for real open-ended answers and natural-language task extraction.
