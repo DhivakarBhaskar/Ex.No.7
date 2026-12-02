@@ -1,7 +1,12 @@
 import unittest
+from contextlib import redirect_stdout
 from datetime import datetime
+from io import StringIO
+from unittest.mock import patch
 
-from productivity_assistant import events_overlap, parse_datetime
+from productivity_assistant import (
+    complete_task, daily_summary, events_overlap, parse_datetime
+)
 
 
 class ProductivityAssistantTests(unittest.TestCase):
@@ -32,6 +37,31 @@ class ProductivityAssistantTests(unittest.TestCase):
             datetime(2026, 12, 5, 15, 0), 60,
             datetime(2026, 12, 4, 15, 0), 60
         ))
+
+    def test_complete_task_prints_heading_on_new_line(self):
+        data = {
+            "tasks": [{"title": "Submit lab record", "due": None, "priority": "high", "done": False}],
+            "events": [],
+            "preferences": {"wellness_topics": ["hydration"]},
+        }
+        output = StringIO()
+        with patch("builtins.input", return_value="1"), patch("productivity_assistant.save_data"):
+            with redirect_stdout(output):
+                complete_task(data)
+        self.assertIn("\\nPENDING TASKS\\n1.", output.getvalue())
+        self.assertTrue(data["tasks"][0]["done"])
+
+    def test_daily_summary_prints_heading_on_new_line(self):
+        data = {
+            "tasks": [{"title": "Future task", "due": "2099-12-31T18:00", "priority": "medium", "done": False}],
+            "events": [],
+            "preferences": {"wellness_topics": ["hydration"]},
+        }
+        output = StringIO()
+        with redirect_stdout(output):
+            daily_summary(data)
+        self.assertTrue(output.getvalue().startswith("\\nDAILY SUMMARY:"))
+        self.assertIn("Overdue tasks: 0", output.getvalue())
 
 
 if __name__ == "__main__":
