@@ -76,7 +76,7 @@ def complete_task(data):
         print("No pending tasks.")
         return
 
-    print("\\nPENDING TASKS")
+    print("\nPENDING TASKS")
     for index, task in enumerate(pending, 1):
         print(
             f"{index}. {task['title']} | Priority: {task.get('priority', 'medium')} "
@@ -189,7 +189,7 @@ def daily_summary(data):
                 continue
 
     print(
-        f"\\nDAILY SUMMARY: {len(pending)} pending task(s), "
+        f"\nDAILY SUMMARY: {len(pending)} pending task(s), "
         f"{len(completed)} completed task(s), "
         f"{len(data['events'])} scheduled event(s)."
     )
