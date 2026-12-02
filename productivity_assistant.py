@@ -85,6 +85,15 @@ def complete_task(data):
     except ValueError:
         print("Please enter a valid pending task number.")
 
+def events_overlap(start, duration_minutes, other_start, other_duration_minutes):
+    """Return True when two event time ranges overlap."""
+    start_ts = start.timestamp()
+    end_ts = start_ts + duration_minutes * 60
+    other_start_ts = other_start.timestamp()
+    other_end_ts = other_start_ts + other_duration_minutes * 60
+    return start_ts < other_end_ts and end_ts > other_start_ts
+
+
 def add_event(data):
     title = input("Event title: ").strip()
     if not title:
@@ -100,12 +109,10 @@ def add_event(data):
     except ValueError:
         print("Enter a valid date/time and a positive duration.")
         return
-    end = start.timestamp() + duration * 60
     conflicts = []
     for event in data["events"]:
-        old_start = parse_datetime(event["start"]).timestamp()
-        old_end = old_start + event["duration"] * 60
-        if start.timestamp() < old_end and end > old_start:
+        old_start = parse_datetime(event["start"])
+        if events_overlap(start, duration, old_start, event["duration"]):
             conflicts.append(event["title"])
     if conflicts:
         print("Scheduling conflict with: " + ", ".join(conflicts))
