@@ -125,8 +125,8 @@ The JSON file acts as simple local memory. It stores task status, scheduled even
 
 **4. General Query Support**
 - Accepts a question through the command-line interface.
-- Shows the expected response format.
-- The included prototype uses a clearly labelled demonstration response; live LLM answers require an API integration.
+- The current prototype echoes the question and displays a demonstration guidance response; it does not generate a live answer from an LLM.
+- Live LLM answers require an API integration.
 
 ## Sample interaction
 
