@@ -48,7 +48,7 @@ class ProductivityAssistantTests(unittest.TestCase):
         with patch("builtins.input", return_value="1"), patch("productivity_assistant.save_data"):
             with redirect_stdout(output):
                 complete_task(data)
-        self.assertIn("\\nPENDING TASKS\\n1.", output.getvalue())
+        self.assertIn("\nPENDING TASKS\n1.", output.getvalue())
         self.assertTrue(data["tasks"][0]["done"])
 
     def test_daily_summary_prints_heading_on_new_line(self):
@@ -60,7 +60,7 @@ class ProductivityAssistantTests(unittest.TestCase):
         output = StringIO()
         with redirect_stdout(output):
             daily_summary(data)
-        self.assertTrue(output.getvalue().startswith("\\nDAILY SUMMARY:"))
+        self.assertTrue(output.getvalue().startswith("\nDAILY SUMMARY:"))
         self.assertIn("Overdue tasks: 0", output.getvalue())
 
 
