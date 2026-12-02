@@ -65,12 +65,18 @@ def list_tasks(data):
         print(f"{i}. [{status}] {task['title']} | Priority: {task['priority']} | Due: {task['due'] or 'Not set'}")
 
 def complete_task(data):
-    list_tasks(data)
-    if not data["tasks"]:
+    pending = sorted(
+        [t for t in data["tasks"] if not t["done"]],
+        key=lambda t: ({"high": 0, "medium": 1, "low": 2}.get(t["priority"], 1), t["due"] or "9999")
+    )
+    if not pending:
+        print("No pending tasks.")
         return
+    print("\\nPENDING TASKS")
+    for i, task in enumerate(pending, 1):
+        print(f"{i}. {task['title']} | Priority: {task['priority']} | Due: {task['due'] or 'Not set'}")
     try:
         index = int(input("Enter task number to mark complete: ")) - 1
-        pending = [t for t in data["tasks"] if not t["done"]]
         if not 0 <= index < len(pending):
             raise ValueError
         pending[index]["done"] = True
@@ -81,6 +87,9 @@ def complete_task(data):
 
 def add_event(data):
     title = input("Event title: ").strip()
+    if not title:
+        print("Event title cannot be empty.")
+        return
     when = input("Start date/time (YYYY-MM-DD HH:MM): ").strip()
     duration_text = input("Duration in minutes [60]: ").strip() or "60"
     try:
