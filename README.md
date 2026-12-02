@@ -13,6 +13,12 @@ To design and demonstrate a personal productivity assistant that manages daily t
 - Python 3.9 or later for the command-line prototype
 - Any code editor or terminal
 
+## System architecture diagram
+
+The diagram below summarises the prototype flow, its four main feature areas, and the local JSON memory used to retain tasks, events, and preferences.
+
+![Personal Productivity Assistant system overview](assets/productivity-assistant-overview.svg)
+
 ## Core requirements
 | Feature | Requirement | Prototype implementation |
 |---|---|---|
