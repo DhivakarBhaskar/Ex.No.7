@@ -66,24 +66,33 @@ def list_tasks(data):
 
 def complete_task(data):
     pending = sorted(
-        [t for t in data["tasks"] if not t["done"]],
-        key=lambda t: ({"high": 0, "medium": 1, "low": 2}.get(t["priority"], 1), t["due"] or "9999")
+        [task for task in data["tasks"] if not task["done"]],
+        key=lambda task: (
+            {"high": 0, "medium": 1, "low": 2}.get(task.get("priority", "medium"), 1),
+            task.get("due") or "9999"
+        )
     )
     if not pending:
         print("No pending tasks.")
         return
+
     print("\\nPENDING TASKS")
-    for i, task in enumerate(pending, 1):
-        print(f"{i}. {task['title']} | Priority: {task['priority']} | Due: {task['due'] or 'Not set'}")
+    for index, task in enumerate(pending, 1):
+        print(
+            f"{index}. {task['title']} | Priority: {task.get('priority', 'medium')} "
+            f"| Due: {task.get('due') or 'Not set'}"
+        )
+
     try:
-        index = int(input("Enter task number to mark complete: ")) - 1
-        if not 0 <= index < len(pending):
+        selected = int(input("Enter task number to mark complete: ")) - 1
+        if not 0 <= selected < len(pending):
             raise ValueError
-        pending[index]["done"] = True
+        pending[selected]["done"] = True
         save_data(data)
         print("Task marked complete.")
     except ValueError:
         print("Please enter a valid pending task number.")
+
 
 def events_overlap(start, duration_minutes, other_start, other_duration_minutes):
     """Return True when two event time ranges overlap."""
@@ -165,13 +174,35 @@ def general_query():
     print("I can help break a topic into steps, explain it simply, or suggest a plan. Connect an LLM API to enable open-ended answers.")
 
 def daily_summary(data):
-    pending = [t for t in data["tasks"] if not t["done"]]
-    completed = [t for t in data["tasks"] if t["done"]]
-    print(f"\nDAILY SUMMARY: {len(pending)} pending task(s), {len(completed)} completed task(s), {len(data['events'])} scheduled event(s).")
+    now = datetime.now()
+    pending = [task for task in data["tasks"] if not task["done"]]
+    completed = [task for task in data["tasks"] if task["done"]]
+    overdue = []
+
+    for task in pending:
+        due = task.get("due")
+        if due:
+            try:
+                if parse_datetime(due) < now:
+                    overdue.append(task)
+            except ValueError:
+                continue
+
+    print(
+        f"\\nDAILY SUMMARY: {len(pending)} pending task(s), "
+        f"{len(completed)} completed task(s), "
+        f"{len(data['events'])} scheduled event(s)."
+    )
+    print(f"Overdue tasks: {len(overdue)}")
     if pending:
         print("Next actions:")
         for task in pending[:5]:
-            print(f"- {task['title']} ({task['priority']}, due: {task['due'] or 'not set'})")
+            status = "OVERDUE" if task in overdue else task.get("priority", "medium").upper()
+            print(
+                f"- {task['title']} [{status}, "
+                f"due: {task.get('due') or 'not set'}]"
+            )
+
 
 def main():
     data = load_data()
