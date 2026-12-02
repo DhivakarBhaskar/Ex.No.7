@@ -158,7 +158,7 @@ Choose an option: 9
 DAILY SUMMARY: 1 pending task(s), 0 completed task(s), 1 scheduled event(s).
 ```
 
-*The dates and entries above are sample demonstration data, not actual user appointments.*
+*The dates and entries above are sample demonstration data, not actual user appointments. A copy of the representative terminal transcript is available in [`sample_output.txt`](sample_output.txt).*
 
 ## Result
 A prompt-based personal productivity assistant prototype was designed and implemented. The exercise demonstrates task organisation, schedule-conflict checking, wellness suggestions, general-query interaction, and preference adaptation through local JSON memory. It also shows how task-specific prompts can guide an LLM to produce structured and useful responses. Real reminders and live LLM answers would require integration with notification and LLM services.
