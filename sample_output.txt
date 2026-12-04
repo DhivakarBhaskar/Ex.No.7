@@ -1,46 +1,38 @@
 PERSONAL PRODUCTIVITY ASSISTANT
-================================================
-1 Add task  2 List tasks  3 Complete task
-4 Add event  5 View schedule  6 Wellness tips
-7 Update preferences  8 General query  9 Daily summary  0 Exit
+==========================================================
 
 Choose an option: 1
-Task description: Finish the Computer Networks assignment
-Due date/time (YYYY-MM-DD HH:MM, or leave blank): 2026-12-04 18:00
-Priority (high/medium/low) [medium]: high
-Task saved.
+You: Remind me to call mom tomorrow at 6 PM
+Task saved: call mom
+Reminder set for 05 Dec 2026, 06:00 PM. Keep the app running for notifications.
 
-Choose an option: 4
-Event title: Project discussion
-Start date/time (YYYY-MM-DD HH:MM): 2026-12-04 15:00
-Duration in minutes [60]: 60
-Event saved.
-
-Choose an option: 4
-Event title: Club meeting
-Start date/time (YYYY-MM-DD HH:MM): 2026-12-04 15:30
-Duration in minutes [60]: 45
-Scheduling conflict with: Project discussion
-Save anyway? (y/n): n
-Event not saved.
+You: Schedule project meeting tomorrow at 3 PM for 60 minutes
+Event saved: project meeting at 05 Dec 2026, 03:00 PM
 
 Choose an option: 7
-Available topics: hydration, movement, screen breaks, sleep, breathing
-Enter preferred topics separated by commas: sleep, screen breaks
-Preferences saved. Future wellness suggestions will use these topics.
+Date: 2026-12-05
+Minimum free time in minutes [60]: 60
 
-Choose an option: 6
-WELLNESS SUGGESTION
-- Keep a consistent sleep routine and reduce screen use before bedtime.
-- Try looking away from the screen regularly and relax your eyes.
+FREE SLOTS ON 05 Dec 2026 (09:00–18:00)
+- 09:00 AM to 03:00 PM (360 min)
+- 04:00 PM to 06:00 PM (120 min)
+
+Choose an option: 8
+
+WELLNESS SUGGESTIONS
+- Keep water nearby and take regular water breaks.
+- Take a short walk or stretch between long study sessions.
+- Look away from the screen regularly and relax your eyes.
 
 Choose an option: 9
-DAILY SUMMARY: 1 pending task(s), 0 completed task(s), 1 scheduled event(s).
+Topics: hydration, movement, screen breaks, sleep, breathing
+Preferred topics: sleep, screen breaks
+Response style (simple/detailed) [keep current]: simple
+Preferences saved and will be used in future suggestions.
+
+Choose an option: 11
+DAILY SUMMARY: 1 pending, 0 completed, 1 event(s) today.
 Overdue tasks: 0
-Next actions:
-- Finish the Computer Networks assignment [HIGH, due: 2026-12-04T18:00]
+- call mom [MEDIUM | due 2026-12-05T18:00]
 
-Choose an option: 0
-Your data is saved locally. Goodbye!
-
-NOTE: This is a representative sample session. Dates and task details are sample data.
+NOTE: Representative output only. Actual dates and reminders depend on the system clock.
