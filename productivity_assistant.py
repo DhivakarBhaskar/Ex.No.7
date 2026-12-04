@@ -427,7 +427,7 @@ def main():
     print("=" * 58)
     try:
         while True:
-            check_due_reminders(data, send_desktop=False)
+            check_due_reminders(data, send_desktop=True)
             print("\n1 Natural-language command  2 Add task  3 List tasks  4 Complete task")
             print("5 Add event  6 View schedule  7 Find free slots  8 Wellness tips")
             print("9 Update preferences  10 General AI query  11 Daily summary  12 Exit")
