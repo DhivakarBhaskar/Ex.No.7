@@ -76,10 +76,10 @@ def parse_natural_datetime(text, now=None):
         return datetime.strptime(explicit.group(1) + " " + explicit.group(2), "%Y-%m-%d %H:%M")
 
     day = now.date()
-    if "tomorrow" in value:
-        day += timedelta(days=1)
-    elif re.search(r"\bday after tomorrow\b", value):
+    if re.search(r"\bday after tomorrow\b", value):
         day += timedelta(days=2)
+    elif "tomorrow" in value:
+        day += timedelta(days=1)
 
     time_match = re.search(r"\b(?:at\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b", value)
     if not time_match:
