@@ -1,5 +1,6 @@
 # Ex. No. 7 — Personal Productivity Assistant
-
+# Name:Dhivakar B
+# Register no:212225040075
 **Title:** Develop a prompt-based application tailored to personal needs using a Large Language Model (LLM).
 
 ## Aim
