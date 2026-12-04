@@ -3,174 +3,186 @@
 **Title:** Develop a prompt-based application tailored to personal needs using a Large Language Model (LLM).
 
 ## Aim
-To design and demonstrate a personal productivity assistant that manages daily tasks, organises schedules, suggests wellness habits, answers general queries, and adapts to changing user preferences through natural-language-oriented prompts and a simple command-line prototype.
+Design a personal productivity assistant that manages daily tasks, reminders, schedules, wellness suggestions, general queries, and changing user preferences through natural-language interaction.
 
-## Prompt
+## Original prompt
 > Design a personal productivity assistant that can help manage daily tasks, schedule reminders, suggest wellness tips, and answer general queries. The assistant should interact using natural language and be adaptable to the user's changing preferences over time.
 
-## Tools required
-- ChatGPT (or another LLM) for prompt design and response generation
-- Python 3.9 or later for the command-line prototype
-- Any code editor or terminal
+## Features implemented
 
-## System architecture diagram
+| Feature | What the application does |
+|---|---|
+| Natural-language task entry | Understands common commands such as "Remind me to call mom tomorrow at 6 PM". |
+| Task manager | Saves tasks, deadlines, priorities, pending/completed status and daily summaries. |
+| Reminders | Checks due tasks while the application is running; can show console reminders or desktop notifications. |
+| Smart scheduler | Saves events and warns about overlapping appointments. |
+| Free-time finder | Finds available slots between 9 AM and 6 PM for a selected date and duration. |
+| Wellness assistant | Suggests hydration, movement, sleep, breathing and screen-break habits. |
+| Preference adaptation | Saves preferred wellness topics and response style in local JSON memory. |
+| General queries | Works offline with a clear fallback; optionally connects to an OpenAI-compatible chat-completions API. |
 
-The diagram below summarises the prototype flow, its four main feature areas, and the local JSON memory used to retain tasks, events, and preferences.
+## System architecture
 
 ![Personal Productivity Assistant system overview](assets/productivity-assistant-overview.svg)
 
-## Core requirements
-| Feature | Requirement | Prototype implementation |
-|---|---|---|
-| Daily task manager | Add tasks, set due dates, choose priority, view pending work | Add/list/complete tasks and daily summary |
-| Smart scheduler | Add events, check overlapping time slots | Event list and overlap warning before saving |
-| Wellness assistant | Give practical wellness suggestions | Topic-based suggestions |
-| General queries | Accept a question in natural language | Demonstration response; connect an LLM API for live answers |
-| Preference adaptation | Remember changing interests | Preferences saved in local JSON file |
-
 ## Procedure
 
-### 1. Define the core requirements
-The assistant should accept task descriptions, deadlines, priorities, event details, wellness preferences, and general questions. It should provide clear, concise responses and avoid silently inventing dates or reminder delivery.
+### 1. Define core requirements
+- Accept task descriptions, due dates, priorities and event details.
+- Identify scheduling conflicts and available time slots.
+- Suggest practical, optional, non-medical wellness habits.
+- Answer general questions and adapt responses to saved preferences.
+- Preserve data between application runs.
 
-### 2. Construct prompts for each task
-Use the following prompt templates with an LLM.
+### 2. Construct prompts for LLM tasks
 
-**A. Daily task manager**
-```text
-You are a personal productivity assistant. Convert the user's message into a task.
-Extract the task title, due date/time (if explicitly provided), and priority.
-If an essential detail is missing, ask one short clarification question.
-Do not invent dates or claim that a notification was sent.
-User: "Remind me to call mom at 6 PM."
-```
+**A. Task manager prompt**
+\`\`\`text
+You are a personal productivity assistant. Convert the user's message into
+a task title, due date/time and priority. Extract dates only when clearly
+provided. Ask a concise clarification question when the date or task is
+ambiguous. Never claim a notification was delivered unless confirmed.
+\`\`\`
 
-**Example response**
-```text
-Task: Call mom
-Time: 6:00 PM
-Priority: Medium (default)
-Status: Added to the task list. No external notification has been sent.
-```
+**B. Smart scheduler prompt**
+\`\`\`text
+You are a scheduling assistant. Extract the event title, date, start time
+and duration. Compare the proposed time with existing events. Explain
+overlaps and suggest available alternatives. Never silently overwrite
+an existing appointment.
+\`\`\`
 
-**B. Smart scheduler**
-```text
-You are a scheduling assistant. Read the event title, date, start time,
-and duration. Compare it with existing events. If times overlap, explain
-the conflict and ask whether the user wants to choose another time.
-Never claim to create a real calendar notification unless a calendar
-integration confirms it.
-```
-
-**Example response**
-```text
-Event: Project meeting
-Start: 3:00 PM
-Duration: 60 minutes
-Schedule check: A possible overlap was found with the existing class.
-Suggestion: Choose another free time or confirm that both events should remain.
-```
-
-**C. Wellness tips generator**
-```text
+**C. Wellness prompt**
+\`\`\`text
 You are a supportive wellness assistant. Suggest one or two general,
-low-risk habits based on the user's selected topics. Keep advice practical,
-optional, and non-medical. Ask for feedback and use it to update preferences.
-```
+low-risk habits based on the user's saved topics and feedback. Keep advice
+optional, practical and non-medical. Adapt future suggestions when the
+user changes their preferences.
+\`\`\`
 
-**Example response**
-```text
-Today's suggestions:
-1. Keep a water bottle nearby and take regular water breaks.
-2. Stand up and stretch briefly between long study sessions.
-Would you prefer more hydration, movement, sleep, or screen-break tips?
-```
+**D. General query prompt**
+\`\`\`text
+Answer the user's question accurately and clearly. Match the saved response
+style. State uncertainty where appropriate. Do not invent sources, and do
+not claim to perform task, calendar or notification actions.
+\`\`\`
 
-**D. General query assistant**
-```text
-You are a clear and helpful general assistant. Answer the user's question
-in simple language. If the question is ambiguous, ask for clarification.
-Separate verified facts from assumptions and do not invent sources.
-```
+### 3. Run and simulate natural interaction
 
-### 3. Simulate natural user interaction
-The Python command-line program in `productivity_assistant.py` provides a menu to add, list, and complete tasks; add and view events; view wellness suggestions; change preferences; ask a sample general query; and view a daily summary. Task and event details are entered through guided prompts rather than unrestricted natural-language parsing.
+Install Python 3.9 or later, then run:
 
-Run it:
-```bash
+\`\`\`bash
 python productivity_assistant.py
-```
+\`\`\`
 
-No third-party Python packages are required. The program saves tasks, events, and preferences in `productivity_data.json` in the current folder.
+Choose **1 — Natural-language command** and try:
+
+- \`Remind me to call mom tomorrow at 6 PM\`
+- \`Add task finish the lab record at 8 PM high priority\`
+- \`Schedule project meeting tomorrow at 3 PM for 60 minutes\`
+- \`Find free time tomorrow\`
+- \`Show my tasks\`
+- \`Give me a wellness tip\`
+
+The parser supports common date/time phrases and explicit \`YYYY-MM-DD HH:MM\` dates. It is a lightweight rule-based parser, not a full conversational NLP engine.
 
 ### 4. Collect feedback and adapt
-Select **Update preferences** and enter topics such as `sleep, breathing`. The assistant saves these choices and uses them for later wellness suggestions. This demonstrates preference adaptation using user feedback.
+Choose **Update preferences** and enter topics such as \`sleep, screen breaks\`. Choose simple or detailed response style. The selections are saved and used in later wellness suggestions and LLM prompts.
 
 ### 5. Basic memory
-The JSON file acts as simple local memory. It stores task status, scheduled events, and wellness preferences between program runs. It is a demonstration only; it is not cloud-synchronised or connected to a real notification service.
+The program creates \`productivity_data.json\` automatically. It stores tasks, reminder status, events and preferences locally. Do not commit this personal data file to GitHub.
 
-## Expected output
+## Reminder and LLM setup
 
-### Personal Productivity Assistant Features
+### Console and desktop reminders
+Due reminders are checked while the application is running. For Windows desktop notifications, install the optional package:
 
-**1. Daily Task Manager**
-- Accepts task descriptions and optional due dates.
-- Supports high, medium, and low priority.
-- Displays pending and completed tasks.
-- Provides a daily summary.
+\`\`\`bash
+pip install plyer
+\`\`\`
 
-**2. Smart Scheduler**
-- Stores event title, start date/time, and duration.
-- Checks whether a new event overlaps an existing event.
-- Warns the user and asks before saving a conflicting event.
+If desktop notification support is unavailable, the application displays a console reminder. This is not an operating-system background service: close the program and reminder checks stop.
 
-**3. Wellness Tips Generator**
-- Suggests hydration, movement, screen breaks, sleep, and breathing habits.
+### Optional live LLM answers
+The application uses an OpenAI-compatible chat-completions endpoint through Python's standard library. Set the API key in your terminal before starting the program.
+
+**Windows PowerShell**
+\`\`\`powershell
+$env:OPENAI_API_KEY="your_api_key"
+$env:OPENAI_MODEL="gpt-4o-mini"
+python productivity_assistant.py
+\`\`\`
+
+**macOS/Linux**
+\`\`\`bash
+export OPENAI_API_KEY="your_api_key"
+export OPENAI_MODEL="gpt-4o-mini"
+python productivity_assistant.py
+\`\`\`
+
+You may set \`OPENAI_BASE_URL\` for a compatible provider. Never put API keys in source code or commit them to GitHub. Without a key, task management, scheduling, reminders and wellness features continue to work offline.
+
+## Expected output — Personal Productivity Assistant Features
+
+### 1. Daily Task Manager
+- Accepts task descriptions through natural-language commands.
+- Organises tasks by priority and deadline.
+- Displays pending/completed tasks and a daily summary.
+- Checks due tasks and raises reminders while the app is running.
+
+### 2. Smart Scheduler
+- Schedules events with a date, time and duration.
+- Warns about overlapping appointments.
+- Finds free slots between 9 AM and 6 PM for a selected date.
+
+### 3. Wellness Tips Generator
+- Suggests hydration, movement, sleep, breathing and screen-break habits.
 - Uses saved preferences to select suggestions.
-- Allows the user to update preferences at any time.
+- Adapts when the user updates preferences.
 
-**4. General Query Support**
-- Accepts a question through the command-line interface.
-- The current prototype echoes the question and displays a demonstration guidance response; it does not generate a live answer from an LLM.
-- Live LLM answers require an API integration.
+### 4. General Query Assistant
+- Provides an offline explanation of supported commands.
+- Uses a configured LLM API for open-ended answers.
+- Uses the saved response style when calling the LLM.
 
 ## Sample interaction
 
-```text
+\`\`\`text
 PERSONAL PRODUCTIVITY ASSISTANT
 
 Choose an option: 1
-Task description: Complete Computer Networks assignment
-Due date/time: 2026-12-04 18:00
-Priority: high
-Task saved.
+You: Remind me to call mom tomorrow at 6 PM
+Task saved: call mom
+Reminder set for 05 Dec 2026, 06:00 PM.
 
-Choose an option: 4
-Event title: Project discussion
-Start date/time: 2026-12-04 15:00
-Duration in minutes: 60
-Event saved.
+You: Schedule project meeting tomorrow at 3 PM for 60 minutes
+Event saved: project meeting at 05 Dec 2026, 03:00 PM
 
 Choose an option: 7
-Enter preferred topics: sleep, screen breaks
-Preferences saved.
+Date: 2026-12-05
+Minimum free time: 60
+FREE SLOTS ON 05 Dec 2026 (09:00–18:00)
+- 09:00 AM to 03:00 PM (360 min)
+- 04:00 PM to 06:00 PM (120 min)
+\`\`\`
 
-Choose an option: 6
-WELLNESS SUGGESTION
-- Keep a consistent sleep routine and reduce screen use before bedtime.
-- Try looking away from the screen regularly and relax your eyes.
+*This is illustrative output. Actual dates depend on the system date and existing saved events.*
 
-Choose an option: 9
-DAILY SUMMARY: 1 pending task(s), 0 completed task(s), 1 scheduled event(s).
-```
+## Testing
 
-*The dates and entries above are sample demonstration data, not actual user appointments. A copy of the representative terminal transcript is available in [`sample_output.txt`](sample_output.txt).*
+Run the automated test suite:
+
+\`\`\`bash
+python -m unittest -v
+\`\`\`
+
+Tests cover date parsing, natural-language time extraction, event overlap, free-slot calculation, task persistence and preference updates.
 
 ## Result
-A prompt-based personal productivity assistant prototype was designed and implemented. The exercise demonstrates guided task entry and organisation, schedule-conflict checking, wellness suggestions, a demonstration general-query interface, and preference adaptation through local JSON memory. It also shows how task-specific prompts can guide an LLM to produce structured and useful responses. Real reminders and live LLM answers would require integration with notification and LLM services.
+A personal productivity assistant prototype was implemented with natural-language command handling, task management, due reminders, schedule-conflict detection, free-slot suggestions, wellness recommendations, preference memory and optional LLM integration.
 
-## Limitations and future enhancements
-- Integrate an LLM API for real open-ended answers and natural-language task extraction.
-- Connect a calendar and notification service for actual reminders.
-- Add authentication and encrypted storage before handling personal data.
-- Add recurring tasks, time-zone support, and richer scheduling suggestions.
+## Limitations
+- Natural-language date extraction supports common English phrases; ambiguous requests require a clearer date/time.
+- Reminder checks run only while the application is open. Desktop alerts require the optional \`plyer\` package and platform support.
+- LLM answers require the user's own API key and may incur provider charges.
+- Data is stored locally as JSON and is not encrypted or cloud-synchronised.
